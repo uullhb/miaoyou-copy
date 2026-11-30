@@ -1,0 +1,44 @@
+name = "miaoyou-copy"
+main = "worker/src/index.ts"
+
+# 打包配置
+minify = true
+compatibility_flags = [ "nodejs_compat" ]
+compatibility_date = "2025-03-01"
+keep_vars = true
+
+# 启用 D1 数据库
+[[d1_databases]]
+binding = "DB"
+database_name = "zmail"
+database_id = "61cf3ae6-d6c5-417c-956e-98b423ad9a7f"
+
+# 设置域名
+[vars]
+VITE_EMAIL_DOMAIN = "alice7.eu.org,foodyard.eu.org,newgames.eu.org"
+VITE_EXTERNAL_LINKS = "精选软件|https://software7.indevs.in/,真实地址生成器|https://ip.alice7.eu.org/"
+# VITE_EXTERNAL_LINKS 也可以在 Cloudflare Dashboard → Workers → 环境变量中覆盖
+# 格式：标签|URL,标签|URL（最多5个）
+
+# 配置邮件处理
+[triggers]
+crons = ["0 * * * *"]
+
+[build]
+command = "pnpm run build"
+
+[assets]
+binding = "ASSETS"
+directory = "frontend/dist"
+not_found_handling = "single-page-application"
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+# 发信功能（需先在 Cloudflare 验证发信域名）
+[[send_email]]
+name = "SEND_EMAIL"
